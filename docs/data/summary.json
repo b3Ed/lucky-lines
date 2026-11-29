@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T20:54:20.735Z",
+ "generatedAt": "2026-11-29T03:12:52.612Z",
  "games": {
   "lotto": {
    "next": {
@@ -118,7 +118,8 @@
      ],
      "raffles": []
     },
-    "rolled": false
+    "rolled": false,
+    "jp": 3454492
    },
    "picks": {
     "drawDate": "2026-12-02",
@@ -218,11 +219,11 @@
    "value": {
     "perLine": 0.997685919120091,
     "perPound": 0.4988429595600455,
-    "basePerPound": 0.5256973681324941,
-    "ratio": 0.9489166006901515,
+    "basePerPound": 0.5256546572042513,
+    "ratio": 0.9489937028489263,
     "verdict": "normal",
     "jackpot": 2000000,
-    "baseJackpot": 3456809,
+    "baseJackpot": 3454492,
     "linesEstimate": 8640028,
     "linesMeasured": true,
     "fixedPrizes": false
