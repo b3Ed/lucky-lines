@@ -67,7 +67,8 @@ jobs:
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: 1.0.${{ github.run_number }}
-        run: gradle -p android testReleaseUnitTest assembleRelease --no-daemon
+        # Output is kept for the build report below (the default shell has pipefail, so failures still fail).
+        run: gradle -p android testReleaseUnitTest assembleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/gradle.log"
 
       - name: Publish to the latest release
         run: |
@@ -76,3 +77,48 @@ jobs:
           gh release create latest LuckyLines.apk --title "Lucky Lines (latest)" --notes "Build ${{ github.run_number }} from ${{ github.sha }}. Install LuckyLines.apk on Android."
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # Writes what happened to the ci-reports branch, readable without signing in to GitHub.
+      # Runs on success and failure. Only the latest report is kept.
+      - name: Build report
+        if: always()
+        env:
+          OUTCOME: ${{ job.status }}
+          RUN_NO: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          R="$RUNNER_TEMP/report"
+          rm -rf "$R" && mkdir -p "$R"
+          LOG="$RUNNER_TEMP/gradle.log"
+          {
+            echo "# Build $RUN_NO: $OUTCOME"
+            echo
+            echo "Commit $SHA, $(date -u +'%Y-%m-%d %H:%M UTC')"
+            echo
+            echo "## Failed unit tests"
+            found=0
+            for f in android/app/build/test-results/*/*.xml; do
+              [ -f "$f" ] || continue
+              if grep -q "<failure" "$f"; then found=1; echo "### $f"; echo '```'; grep -B2 -A20 "<failure" "$f" | head -60; echo '```'; fi
+            done
+            [ "$found" = 1 ] || echo "None (or tests did not run)."
+            echo
+            echo "## Gradle errors"
+            echo '```'
+            if [ -f "$LOG" ]; then grep -E "^e: |error:|FAILED|What went wrong|Caused by|Could not|Exception" "$LOG" | head -100 || true; else echo "No Gradle log: the build stopped before Gradle ran."; fi
+            echo '```'
+            echo
+            echo "## Last 200 lines of Gradle output"
+            echo '```'
+            if [ -f "$LOG" ]; then tail -n 200 "$LOG"; else echo "No Gradle log."; fi
+            echo '```'
+          } > "$R/build-report.md"
+          cd "$R"
+          git init -q -b ci-reports
+          git config user.name "results-bot"
+          git config user.email "results-bot@users.noreply.github.com"
+          git add build-report.md
+          git commit -q -m "Build $RUN_NO: $OUTCOME"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" ci-reports
