@@ -23,8 +23,10 @@ export function mulberry32(seed) {
   };
 }
 
+// Numbers with weight 0 are never picked, so a line can be held to its own pool of numbers.
 function weightedSample(rng, weights, k) {
-  const pool = weights.map((w, i) => ({ n: i + 1, w: Math.max(0.0001, w) }));
+  const pool = weights.map((w, i) => ({ n: i + 1, w })).filter((p) => p.w > 0);
+  if (pool.length < k) throw new Error(`only ${pool.length} numbers available, need ${k}`);
   const out = [];
   for (let j = 0; j < k; j++) {
     const total = pool.reduce((s, p) => s + p.w, 0);
@@ -41,13 +43,29 @@ function weightedSample(rng, weights, k) {
 }
 
 const STRATEGIES = {
-  top: { label: 'Top pick', hot: 0.35, due: 0.25, about: 'Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid.' },
-  hot: { label: 'Hot run', hot: 1.0, due: 0, about: 'Leans on the numbers drawn most often in recent draws.' },
-  due: { label: 'Due a turn', hot: -0.2, due: 1.0, about: 'Leans on numbers that have gone longest without being drawn.' },
+  top: { label: 'Top pick', about: 'Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid. It shares no numbers with the other two lines.' },
+  hot: { label: 'Hot run', about: 'Built only from the numbers drawn most often in the last 50 draws.' },
+  due: { label: 'Due a turn', about: 'Built only from numbers that have gone longest without being drawn. None of them are hot numbers.' },
 };
 
-function weightsFor(stats, strat) {
-  return stats.nums.map((r) => 1 + strat.hot * Math.max(-0.9, r.z * 0.5) + strat.due * Math.min(r.gapRatio, 4) / 2);
+// The hot pool is the most-drawn numbers in the recent window. The due pool is the longest-absent
+// numbers that are not in the hot pool, so the two lines can never share a number.
+export function strategyPools(stats, drawn, frac) {
+  const size = Math.max(drawn + 2, Math.ceil(stats.nums.length * frac));
+  const hot = [...stats.nums].sort((x, y) => y.recent - x.recent || y.all - x.all || x.n - y.n).slice(0, size).map((r) => r.n);
+  const hotSet = new Set(hot);
+  const due = stats.nums.filter((r) => !hotSet.has(r.n)).sort((x, y) => y.gap - x.gap || x.recent - y.recent || x.n - y.n).slice(0, size).map((r) => r.n);
+  return { hot, due };
+}
+
+// Weight for each number (index = number - 1). 0 means the line may not use it.
+function weightsFor(stats, key, pools, used) {
+  return stats.nums.map((r) => {
+    if (used.has(r.n)) return 0;
+    if (key === 'hot') return pools.hot.includes(r.n) ? 1 + Math.max(0, r.z) : 0;
+    if (key === 'due') return pools.due.includes(r.n) ? 1 + Math.min(r.gapRatio, 4) / 2 : 0;
+    return Math.max(0.1, 1 + 0.35 * Math.max(-0.9, r.z * 0.5) + 0.25 * Math.min(r.gapRatio, 4) / 2);
+  });
 }
 
 function isProgression(m) {
@@ -138,35 +156,30 @@ export function makePicks(gameId, draws, drawDate, opts = {}) {
     return Math.min(99, Math.round((lo / ref.length) * 100));
   };
 
-  for (const key of ['top', 'hot', 'due']) {
+  const pools = strategyPools(a.main, g.main.drawn, 0.3);
+  const xPools = a.extra ? strategyPools(a.extra, g.extra.drawn, 0.4) : null;
+  const usedMain = new Set();
+  const usedExtra = new Set();
+
+  // Hot and due go first, from their own pools. The top pick then takes the best line from what is left,
+  // so the three lines never share a main number or an extra ball.
+  for (const key of ['hot', 'due', 'top']) {
     const strat = STRATEGIES[key];
-    // The top pick gets a thorough search. The other two follow their strategy first, so they score lower.
-    const candidates = key === 'top' ? opts.candidates || 2500 : 12;
-    const w = weightsFor(a.main, strat);
+    const candidates = key === 'top' ? opts.candidates || 2500 : 300;
+    const w = weightsFor(a.main, key, pools, usedMain);
     const wMax = Math.max(...w);
-    const xw = a.extra ? weightsFor(a.extra, strat) : null;
     let best = null;
     for (let c = 0; c < candidates; c++) {
       const main = weightedSample(rng, w, g.main.drawn);
       const trend = main.reduce((s, k) => s + w[k - 1], 0) / (main.length * wMax);
       const sc = scoreLine(gameId, { main }, a, trend, lastDrawNums);
-      // Spread the three lines: heavy penalty for sharing more than one number with an earlier line.
-      let overlapPenalty = 0;
-      for (const p of chosen) {
-        const shared = main.filter((k) => p.main.includes(k)).length;
-        if (shared > 1) overlapPenalty += 0.08 * (shared - 1);
-      }
-      const total = (key === 'top' ? sc.score : 0.5 * sc.base + 0.5 * trend) - overlapPenalty;
+      const total = key === 'top' ? sc.score : 0.5 * sc.base + 0.5 * trend;
       if (!best || total > best.total) best = { main, sc, total };
     }
     let extra = [];
-    if (xw) {
-      extra = weightedSample(rng, xw, g.extra.drawn);
-      // Different extras across lines where the pool allows it.
-      for (let tries = 0; tries < 20 && chosen.some((p) => p.extra.join() === extra.join()); tries++) {
-        extra = weightedSample(rng, xw, g.extra.drawn);
-      }
-    }
+    if (a.extra) extra = weightedSample(rng, weightsFor(a.extra, key, xPools, usedExtra), g.extra.drawn);
+    best.main.forEach((k) => usedMain.add(k));
+    extra.forEach((k) => usedExtra.add(k));
     chosen.push({
       key,
       label: strat.label,
@@ -177,12 +190,10 @@ export function makePicks(gameId, draws, drawDate, opts = {}) {
       tags: best.sc.tags.slice(0, 4),
     });
   }
-  // The highest-scoring line is the higher confidence pick.
-  const topIdx = chosen.reduce((bi, p, i) => (p.strength > chosen[bi].strength ? i : bi), 0);
-  chosen.forEach((p, i) => (p.top = i === topIdx));
-  if (topIdx !== 0) {
-    const [t] = chosen.splice(topIdx, 1);
-    chosen.unshift(t);
-  }
-  return { game: gameId, drawDate, lines: chosen, generatedFrom: a.draws };
+  // The top pick is the higher confidence line and shows first. Strengths are left exactly as scored.
+  const top = chosen.find((p) => p.key === 'top');
+  const others = chosen.filter((p) => p.key !== 'top');
+  top.top = true;
+  others.forEach((p) => (p.top = false));
+  return { game: gameId, drawDate, lines: [top, ...others], generatedFrom: a.draws };
 }

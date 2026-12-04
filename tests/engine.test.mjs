@@ -98,6 +98,33 @@ test('picks are deterministic, valid and the top pick scores highest', () => {
   }
 });
 
+test('the three lines never share a number, hot uses hot numbers, due uses absent non-hot numbers', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { strategyPools } = await import('../web/engine/predict.js');
+  for (const id of GAME_IDS) {
+    const g = GAMES[id];
+    const real = JSON.parse(readFileSync(new URL(`../docs/data/games/${id}.json`, import.meta.url))).draws;
+    for (const [h, label] of [[fakeHistory(id, 400), 'fake'], [real, 'real']]) {
+      // Several dates, so different random seeds are covered.
+      for (const date of ['2026-12-04', '2026-12-05', '2026-12-08', '2026-12-11', '2026-12-12']) {
+        const a = analyse(id, h);
+        const pools = strategyPools(a.main, g.main.drawn, 0.3);
+        const p = makePicks(id, h, date, { candidates: 300, analysis: a });
+        const byKey = Object.fromEntries(p.lines.map((l) => [l.key, l]));
+        const all = p.lines.flatMap((l) => l.main);
+        assert.equal(new Set(all).size, all.length, `${id} ${label} ${date}: lines share a main number`);
+        const xs = p.lines.flatMap((l) => l.extra);
+        assert.equal(new Set(xs).size, xs.length, `${id} ${label} ${date}: lines share an extra ball`);
+        assert.ok(byKey.hot.main.every((k) => pools.hot.includes(k)), `${id} ${label} ${date}: hot line has a non-hot number`);
+        assert.ok(byKey.due.main.every((k) => pools.due.includes(k)), `${id} ${label} ${date}: due line has a number outside the due pool`);
+        assert.ok(byKey.due.main.every((k) => !pools.hot.includes(k)), `${id} ${label} ${date}: due line has a hot number`);
+        assert.equal(p.lines[0].key, 'top');
+        assert.ok(p.lines[0].top);
+      }
+    }
+  }
+});
+
 test('analysis counts every ball once and random data passes the fairness test', () => {
   const h = fakeHistory('thunderball', 3000);
   const a = analyse('thunderball', h, { window: 50 });
