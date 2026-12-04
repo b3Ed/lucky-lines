@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T21:05:32.358Z",
+ "generatedAt": "2026-12-04T21:30:08.559Z",
  "games": {
   "lotto": {
    "next": {
@@ -234,32 +234,30 @@
   },
   "euromillions": {
    "next": {
-    "date": "2026-12-04",
-    "jackpot": 109000000,
+    "date": "2026-12-08",
+    "jackpot": 117000000,
     "jackpotText": null,
     "rollovers": 0,
     "mustBeWon": false
    },
    "latest": {
-    "date": "2026-12-01",
+    "date": "2026-12-04",
+    "no": 2004,
     "sets": [
      {
       "m": [
+       2,
        10,
-       14,
-       15,
-       17,
-       23
+       16,
+       36,
+       50
       ],
       "x": [
-       8,
-       12
+       9,
+       10
       ]
      }
     ],
-    "jp": 57165766,
-    "rolled": false,
-    "no": 2003,
     "breakdown": {
      "confirmed": true,
      "tiers": [
@@ -272,116 +270,118 @@
       },
       {
        "level": 2,
-       "winners": 3,
-       "ukWinners": 2,
-       "prize": 131383.1,
+       "winners": 4,
+       "ukWinners": 3,
+       "prize": 203905.9,
        "text": null
       },
       {
        "level": 3,
-       "winners": 7,
+       "winners": 10,
        "ukWinners": 2,
-       "prize": 13159.8,
+       "prize": 19062.4,
        "text": null
       },
       {
        "level": 4,
-       "winners": 35,
-       "ukWinners": 10,
-       "prize": 819.7,
+       "winners": 37,
+       "ukWinners": 11,
+       "prize": 1604.7,
        "text": null
       },
       {
        "level": 5,
-       "winners": 718,
-       "ukWinners": 220,
-       "prize": 73.6,
+       "winners": 1102,
+       "ukWinners": 239,
+       "prize": 99.2,
        "text": null
       },
       {
        "level": 6,
-       "winners": 1170,
-       "ukWinners": 318,
-       "prize": 47.7,
+       "winners": 1949,
+       "ukWinners": 478,
+       "prize": 59.3,
        "text": null
       },
       {
        "level": 7,
-       "winners": 2010,
-       "ukWinners": 525,
-       "prize": 19.5,
+       "winners": 2359,
+       "ukWinners": 533,
+       "prize": 34.4,
        "text": null
       },
       {
        "level": 8,
-       "winners": 16139,
-       "ukWinners": 4489,
-       "prize": 12.1,
+       "winners": 30065,
+       "ukWinners": 7684,
+       "prize": 13.5,
        "text": null
       },
       {
        "level": 9,
-       "winners": 31466,
-       "ukWinners": 8156,
-       "prize": 6.9,
+       "winners": 48690,
+       "ukWinners": 11839,
+       "prize": 9.3,
        "text": null
       },
       {
        "level": 10,
-       "winners": 82796,
-       "ukWinners": 20966,
-       "prize": 4.9,
+       "winners": 109811,
+       "ukWinners": 26304,
+       "prize": 7.6,
        "text": null
       },
       {
        "level": 11,
-       "winners": 80286,
-       "ukWinners": 22421,
-       "prize": 6.1,
+       "winners": 160155,
+       "ukWinners": 40365,
+       "prize": 6.3,
        "text": null
       },
       {
        "level": 12,
-       "winners": 411493,
-       "ukWinners": 106140,
-       "prize": 3.7,
+       "winners": 727998,
+       "ukWinners": 177184,
+       "prize": 4.4,
        "text": null
       },
       {
        "level": 13,
-       "winners": 1077194,
-       "ukWinners": 275538,
-       "prize": 2.3,
+       "winners": 1661836,
+       "ukWinners": 397066,
+       "prize": 3.1,
        "text": null
       }
      ],
      "raffles": [
-      "JFLW86311"
+      "MGMB53854"
      ]
-    }
+    },
+    "jp": 108433000,
+    "rolled": false
    },
    "picks": {
-    "drawDate": "2026-12-04",
+    "drawDate": "2026-12-08",
     "lines": [
      {
       "key": "top",
       "label": "Top pick",
-      "about": "Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid.",
+      "about": "Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid. It shares no numbers with the other two lines.",
       "main": [
-       7,
-       14,
+       10,
+       25,
        30,
-       37,
-       48
+       35,
+       45
       ],
       "extra": [
-       7,
-       8
+       9,
+       12
       ],
-      "strength": 97,
+      "strength": 99,
       "tags": [
        "Sum in the middle band",
-       "2 odd, 3 even",
+       "3 odd, 2 even",
        "High/low balanced",
        "Spread across the range"
       ],
@@ -390,22 +390,22 @@
      {
       "key": "hot",
       "label": "Hot run",
-      "about": "Leans on the numbers drawn most often in recent draws.",
+      "about": "Built only from the numbers drawn most often in the last 50 draws.",
       "main": [
        8,
-       14,
-       25,
-       33,
-       45
+       16,
+       37,
+       39,
+       48
       ],
       "extra": [
-       1,
-       12
+       2,
+       10
       ],
-      "strength": 93,
+      "strength": 96,
       "tags": [
        "Sum in the middle band",
-       "3 odd, 2 even",
+       "2 odd, 3 even",
        "High/low balanced",
        "Spread across the range"
       ],
@@ -414,30 +414,30 @@
      {
       "key": "due",
       "label": "Due a turn",
-      "about": "Leans on numbers that have gone longest without being drawn.",
+      "about": "Built only from numbers that have gone longest without being drawn. None of them are hot numbers.",
       "main": [
        1,
        6,
-       37,
+       29,
        40,
-       45
+       43
       ],
       "extra": [
        4,
-       9
+       11
       ],
-      "strength": 88,
+      "strength": 99,
       "tags": [
        "Sum in the middle band",
        "3 odd, 2 even",
        "High/low balanced",
-       "Fewer birthday numbers, less jackpot sharing"
+       "Spread across the range"
       ],
       "top": false
      }
     ],
-    "basedOn": "2026-12-01",
-    "createdAt": "2026-12-02T03:57:27.148Z"
+    "basedOn": "2026-12-04",
+    "createdAt": "2026-12-04T21:30:08.559Z"
    },
    "lastPicksResult": [
     {
@@ -457,123 +457,123 @@
     }
    ],
    "value": {
-    "perLine": 1.2193983967365625,
-    "perPound": 0.487759358694625,
-    "basePerPound": 0.26812720805631757,
-    "ratio": 1.8191341424484448,
+    "perLine": 1.1880718792496128,
+    "perPound": 0.47522875169984513,
+    "basePerPound": 0.24493291386620034,
+    "ratio": 1.9402404691084052,
     "verdict": "good",
-    "jackpot": 109000000,
+    "jackpot": 117000000,
     "baseJackpot": 25559255,
-    "linesEstimate": 23589825,
+    "linesEstimate": 36393092,
     "linesMeasured": true,
     "fixedPrizes": false
    },
-   "historyCount": 2003,
-   "eraDraws": 1063
+   "historyCount": 2004,
+   "eraDraws": 1064
   },
   "thunderball": {
    "next": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "jackpot": 500000,
     "jackpotText": null,
     "rollovers": 0,
     "mustBeWon": false
    },
    "latest": {
-    "date": "2026-12-02",
+    "date": "2026-12-04",
+    "no": 4020,
     "sets": [
      {
       "m": [
-       10,
-       15,
-       18,
-       26,
-       29
+       1,
+       3,
+       19,
+       34,
+       39
       ],
       "x": [
-       6
+       8
       ]
      }
     ],
-    "rolled": false,
-    "no": 4019,
     "breakdown": {
      "confirmed": true,
      "tiers": [
       {
        "level": 1,
-       "winners": 1,
-       "prize": 500000,
+       "winners": 0,
+       "prize": null,
        "text": null
       },
       {
        "level": 2,
-       "winners": 3,
+       "winners": 1,
        "prize": 5000,
        "text": null
       },
       {
        "level": 3,
-       "winners": 38,
+       "winners": 16,
        "prize": 250,
        "text": null
       },
       {
        "level": 4,
-       "winners": 427,
+       "winners": 285,
        "prize": 100,
        "text": null
       },
       {
        "level": 5,
-       "winners": 868,
+       "winners": 731,
        "prize": 20,
        "text": null
       },
       {
        "level": 6,
-       "winners": 12323,
+       "winners": 9049,
        "prize": 10,
        "text": null
       },
       {
        "level": 7,
-       "winners": 8686,
+       "winners": 8191,
        "prize": 10,
        "text": null
       },
       {
        "level": 8,
-       "winners": 31050,
+       "winners": 33515,
        "prize": 5,
        "text": null
       },
       {
        "level": 9,
-       "winners": 35604,
+       "winners": 44202,
        "prize": 3,
        "text": null
       }
      ],
      "raffles": []
-    }
+    },
+    "rolled": false
    },
    "picks": {
-    "drawDate": "2026-12-04",
+    "drawDate": "2026-12-05",
     "lines": [
      {
       "key": "top",
       "label": "Top pick",
-      "about": "Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid.",
+      "about": "Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid. It shares no numbers with the other two lines.",
       "main": [
-       1,
-       9,
-       15,
-       32,
-       36
+       2,
+       4,
+       19,
+       35,
+       37
       ],
       "extra": [
-       7
+       6
       ],
       "strength": 99,
       "tags": [
@@ -587,16 +587,16 @@
      {
       "key": "hot",
       "label": "Hot run",
-      "about": "Leans on the numbers drawn most often in recent draws.",
+      "about": "Built only from the numbers drawn most often in the last 50 draws.",
       "main": [
-       1,
-       18,
-       23,
-       33,
-       34
+       5,
+       15,
+       25,
+       34,
+       36
       ],
       "extra": [
-       13
+       3
       ],
       "strength": 99,
       "tags": [
@@ -610,29 +610,29 @@
      {
       "key": "due",
       "label": "Due a turn",
-      "about": "Leans on numbers that have gone longest without being drawn.",
+      "about": "Built only from numbers that have gone longest without being drawn. None of them are hot numbers.",
       "main": [
-       2,
        8,
-       28,
-       35,
-       39
+       13,
+       24,
+       27,
+       33
       ],
       "extra": [
-       2
+       5
       ],
-      "strength": 96,
+      "strength": 87,
       "tags": [
        "Sum in the middle band",
-       "2 odd, 3 even",
+       "3 odd, 2 even",
        "High/low balanced",
-       "Fewer birthday numbers, less jackpot sharing"
+       "Spread across the range"
       ],
       "top": false
      }
     ],
-    "basedOn": "2026-12-02",
-    "createdAt": "2026-12-03T08:41:24.062Z"
+    "basedOn": "2026-12-04",
+    "createdAt": "2026-12-04T21:30:08.559Z"
    },
    "lastPicksResult": [
     {
@@ -659,12 +659,12 @@
     "verdict": "normal",
     "jackpot": 500000,
     "baseJackpot": 500000,
-    "linesEstimate": 1031387,
+    "linesEstimate": 1280456,
     "linesMeasured": true,
     "fixedPrizes": true
    },
-   "historyCount": 4019,
-   "eraDraws": 3055
+   "historyCount": 4020,
+   "eraDraws": 3056
   },
   "setforlife": {
    "next": {
