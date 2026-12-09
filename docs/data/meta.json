@@ -1,13 +1,13 @@
 {
  "lotto": {
   "next": {
-   "date": "2026-12-09",
-   "jackpot": 4297672,
+   "date": "2026-12-12",
+   "jackpot": 5831110,
    "jackpotText": null,
-   "rollovers": 2,
+   "rollovers": 3,
    "mustBeWon": false
   },
-  "feedDate": "2026-12-05"
+  "feedDate": "2026-12-09"
  },
  "euromillions": {
   "next": {
@@ -21,13 +21,13 @@
  },
  "thunderball": {
   "next": {
-   "date": "2026-12-09",
+   "date": "2026-12-11",
    "jackpot": 500000,
    "jackpotText": null,
    "rollovers": 0,
    "mustBeWon": false
   },
-  "feedDate": "2026-12-08"
+  "feedDate": "2026-12-09"
  },
  "setforlife": {
   "next": {
