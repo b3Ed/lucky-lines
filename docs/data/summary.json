@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T22:57:47.675Z",
+ "generatedAt": "2026-12-13T05:09:54.209Z",
  "games": {
   "lotto": {
    "next": {
@@ -118,7 +118,8 @@
      ],
      "raffles": []
     },
-    "rolled": true
+    "rolled": true,
+    "jp": 5853743
    },
    "picks": {
     "drawDate": "2026-12-16",
