@@ -31,12 +31,12 @@
  },
  "setforlife": {
   "next": {
-   "date": "2026-12-28",
+   "date": "2026-12-31",
    "jackpot": null,
    "jackpotText": "£10,000 every month for 30 years",
    "rollovers": 0,
    "mustBeWon": false
   },
-  "feedDate": "2026-12-24"
+  "feedDate": "2026-12-28"
  }
 }
