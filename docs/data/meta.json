@@ -1,9 +1,9 @@
 {
  "lotto": {
   "next": {
-   "date": "2026-12-30",
-   "jackpot": 2843600,
-   "jackpotText": null,
+   "date": "2027-01-02",
+   "jackpot": 0,
+   "jackpotText": "0",
    "rollovers": 1,
    "mustBeWon": false
   },
