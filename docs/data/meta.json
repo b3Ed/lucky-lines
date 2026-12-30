@@ -11,13 +11,13 @@
  },
  "euromillions": {
   "next": {
-   "date": "2026-12-29",
-   "jackpot": 14000000,
+   "date": "2027-01-01",
+   "jackpot": 21000000,
    "jackpotText": null,
    "rollovers": 0,
    "mustBeWon": false
   },
-  "feedDate": "2026-12-25"
+  "feedDate": "2026-12-29"
  },
  "thunderball": {
   "next": {
