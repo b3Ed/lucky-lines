@@ -12,7 +12,7 @@
  "euromillions": {
   "next": {
    "date": "2027-01-01",
-   "jackpot": 21000000,
+   "jackpot": 23000000,
    "jackpotText": null,
    "rollovers": 0,
    "mustBeWon": false

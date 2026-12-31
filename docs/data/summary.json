@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T01:46:17.363Z",
+ "generatedAt": "2026-12-31T15:03:38.401Z",
  "games": {
   "lotto": {
    "next": {
@@ -229,7 +229,7 @@
   "euromillions": {
    "next": {
     "date": "2027-01-01",
-    "jackpot": 21000000,
+    "jackpot": 23000000,
     "jackpotText": null,
     "rollovers": 0,
     "mustBeWon": false
@@ -460,12 +460,12 @@
     }
    ],
    "value": {
-    "perLine": 0.648941117731371,
-    "perPound": 0.2595764470925484,
+    "perLine": 0.6623855648536513,
+    "perPound": 0.2649542259414605,
     "basePerPound": 0.2689001496607344,
-    "ratio": 0.9653265251806311,
+    "ratio": 0.985325691621026,
     "verdict": "normal",
-    "jackpot": 21000000,
+    "jackpot": 23000000,
     "baseJackpot": 24467492,
     "linesEstimate": 17480197,
     "linesMeasured": true,
