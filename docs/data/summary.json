@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T15:03:38.401Z",
+ "generatedAt": "2026-12-31T20:28:44.681Z",
  "games": {
   "lotto": {
    "next": {
@@ -671,22 +671,22 @@
   },
   "setforlife": {
    "next": {
-    "date": "2026-12-31",
+    "date": "2027-01-04",
     "jackpot": null,
     "jackpotText": "£10,000 every month for 30 years",
     "rollovers": 0,
     "mustBeWon": false
    },
    "latest": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "sets": [
      {
       "m": [
-       8,
-       13,
-       28,
-       38,
-       47
+       1,
+       6,
+       21,
+       34,
+       44
       ],
       "x": [
        1
@@ -694,7 +694,7 @@
      }
     ],
     "rolled": false,
-    "no": 813,
+    "no": 814,
     "breakdown": {
      "confirmed": true,
      "tiers": [
@@ -706,43 +706,43 @@
       },
       {
        "level": 2,
-       "winners": 2,
+       "winners": 0,
        "prize": null,
-       "text": "£10,000 every month for one year"
+       "text": "£0"
       },
       {
        "level": 3,
-       "winners": 18,
+       "winners": 28,
        "prize": 250,
        "text": null
       },
       {
        "level": 4,
-       "winners": 272,
+       "winners": 302,
        "prize": 50,
        "text": null
       },
       {
        "level": 5,
-       "winners": 931,
+       "winners": 1194,
        "prize": 30,
        "text": null
       },
       {
        "level": 6,
-       "winners": 10434,
+       "winners": 12810,
        "prize": 20,
        "text": null
       },
       {
        "level": 7,
-       "winners": 12012,
+       "winners": 17077,
        "prize": 10,
        "text": null
       },
       {
        "level": 8,
-       "winners": 136112,
+       "winners": 179956,
        "prize": 5,
        "text": null
       }
@@ -751,21 +751,21 @@
     }
    },
    "picks": {
-    "drawDate": "2026-12-31",
+    "drawDate": "2027-01-04",
     "lines": [
      {
       "key": "top",
       "label": "Top pick",
       "about": "Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid. It shares no numbers with the other two lines.",
       "main": [
-       6,
+       4,
        11,
-       17,
-       38,
-       43
+       24,
+       41,
+       45
       ],
       "extra": [
-       3
+       8
       ],
       "strength": 99,
       "tags": [
@@ -783,17 +783,18 @@
       "main": [
        1,
        10,
-       19,
-       24,
+       12,
+       32,
        47
       ],
       "extra": [
-       10
+       4
       ],
-      "strength": 59,
+      "strength": 98,
       "tags": [
        "Sum in the middle band",
-       "3 odd, 2 even",
+       "2 odd, 3 even",
+       "High/low balanced",
        "Spread across the range"
       ],
       "top": false
@@ -804,26 +805,26 @@
       "about": "Built only from numbers that have gone longest without being drawn. None of them are hot numbers.",
       "main": [
        14,
-       23,
+       20,
        26,
        33,
-       39
+       43
       ],
       "extra": [
-       9
+       3
       ],
-      "strength": 87,
+      "strength": 92,
       "tags": [
        "Sum in the middle band",
-       "3 odd, 2 even",
+       "2 odd, 3 even",
        "High/low balanced",
-       "Fewer birthday numbers, less jackpot sharing"
+       "Spread across the range"
       ],
       "top": false
      }
     ],
-    "basedOn": "2026-12-28",
-    "createdAt": "2026-12-28T23:18:20.773Z"
+    "basedOn": "2026-12-31",
+    "createdAt": "2026-12-31T20:28:44.681Z"
    },
    "lastPicksResult": [
     {
@@ -850,12 +851,12 @@
     "verdict": "normal",
     "jackpot": 0,
     "baseJackpot": 0,
-    "linesEstimate": 2020785,
+    "linesEstimate": 2671714,
     "linesMeasured": true,
     "fixedPrizes": true
    },
-   "historyCount": 813,
-   "eraDraws": 813
+   "historyCount": 814,
+   "eraDraws": 814
   }
  }
 }
