@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-30T20:09:57.406Z",
+ "generatedAt": "2026-12-31T01:46:17.363Z",
  "games": {
   "lotto": {
    "next": {
     "date": "2027-01-02",
-    "jackpot": 0,
-    "jackpotText": "0",
-    "rollovers": 1,
+    "jackpot": 2000000,
+    "jackpotText": null,
+    "rollovers": 0,
     "mustBeWon": false
    },
    "latest": {
@@ -39,7 +39,87 @@
       ]
      }
     ],
-    "rolled": false
+    "rolled": false,
+    "jp": 2960075,
+    "no": 3237,
+    "breakdown": {
+     "confirmed": true,
+     "tiers": [
+      {
+       "level": 1,
+       "winners": 1,
+       "prize": 2960075,
+       "text": null
+      },
+      {
+       "level": 2,
+       "winners": 0,
+       "prize": null,
+       "text": null
+      },
+      {
+       "level": 3,
+       "winners": 25,
+       "prize": 1000,
+       "text": null
+      },
+      {
+       "level": 4,
+       "winners": 2033,
+       "prize": 50,
+       "text": null
+      },
+      {
+       "level": 5,
+       "winners": 53409,
+       "prize": 10,
+       "text": null
+      },
+      {
+       "level": 6,
+       "winners": 526790,
+       "prize": 1,
+       "text": null
+      },
+      {
+       "level": 7,
+       "winners": 0,
+       "prize": null,
+       "text": null
+      },
+      {
+       "level": 8,
+       "winners": 4,
+       "prize": 1000000,
+       "text": null
+      },
+      {
+       "level": 9,
+       "winners": 58,
+       "prize": 1000,
+       "text": null
+      },
+      {
+       "level": 10,
+       "winners": 3916,
+       "prize": 50,
+       "text": null
+      },
+      {
+       "level": 11,
+       "winners": 83995,
+       "prize": 10,
+       "text": null
+      },
+      {
+       "level": 12,
+       "winners": 671698,
+       "prize": 1,
+       "text": null
+      }
+     ],
+     "raffles": []
+    }
    },
    "picks": {
     "drawDate": "2027-01-02",
@@ -132,14 +212,14 @@
     }
    ],
    "value": {
-    "perLine": 0.923951040841748,
-    "perPound": 0.461975520420874,
-    "basePerPound": 0.5259621741792375,
-    "ratio": 0.8783436207019744,
+    "perLine": 1.0028820439919075,
+    "perPound": 0.5014410219959538,
+    "basePerPound": 0.5203859427083012,
+    "ratio": 0.9635944802548848,
     "verdict": "normal",
-    "jackpot": 0,
-    "baseJackpot": 3452542,
-    "linesEstimate": 8381267,
+    "jackpot": 2000000,
+    "baseJackpot": 2960075,
+    "linesEstimate": 5403871,
     "linesMeasured": true,
     "fixedPrizes": false
    },
@@ -396,29 +476,30 @@
   },
   "thunderball": {
    "next": {
-    "date": "2026-12-30",
+    "date": "2027-01-01",
     "jackpot": 500000,
     "jackpotText": null,
     "rollovers": 0,
     "mustBeWon": false
    },
    "latest": {
-    "date": "2026-12-29",
-    "no": 4034,
+    "date": "2026-12-30",
     "sets": [
      {
       "m": [
-       11,
-       20,
-       29,
-       33,
-       35
+       12,
+       24,
+       32,
+       36,
+       39
       ],
       "x": [
-       7
+       1
       ]
      }
     ],
+    "rolled": false,
+    "no": 4035,
     "breakdown": {
      "confirmed": true,
      "tiers": [
@@ -430,73 +511,72 @@
       },
       {
        "level": 2,
-       "winners": 2,
-       "prize": 5000,
+       "winners": 0,
+       "prize": null,
        "text": null
       },
       {
        "level": 3,
-       "winners": 22,
+       "winners": 28,
        "prize": 250,
        "text": null
       },
       {
        "level": 4,
-       "winners": 282,
+       "winners": 279,
        "prize": 100,
        "text": null
       },
       {
        "level": 5,
-       "winners": 806,
+       "winners": 581,
        "prize": 20,
        "text": null
       },
       {
        "level": 6,
-       "winners": 8860,
+       "winners": 9325,
        "prize": 10,
        "text": null
       },
       {
        "level": 7,
-       "winners": 9149,
+       "winners": 6187,
        "prize": 10,
        "text": null
       },
       {
        "level": 8,
-       "winners": 37213,
+       "winners": 25950,
        "prize": 5,
        "text": null
       },
       {
        "level": 9,
-       "winners": 45931,
+       "winners": 34722,
        "prize": 3,
        "text": null
       }
      ],
      "raffles": []
-    },
-    "rolled": false
+    }
    },
    "picks": {
-    "drawDate": "2026-12-30",
+    "drawDate": "2027-01-01",
     "lines": [
      {
       "key": "top",
       "label": "Top pick",
       "about": "Balanced line built to fit how winning lines usually look, with numbers other players tend to avoid. It shares no numbers with the other two lines.",
       "main": [
-       2,
-       12,
+       5,
+       10,
        19,
-       35,
-       37
+       33,
+       36
       ],
       "extra": [
-       12
+       14
       ],
       "strength": 99,
       "tags": [
@@ -519,7 +599,7 @@
        39
       ],
       "extra": [
-       8
+       12
       ],
       "strength": 99,
       "tags": [
@@ -535,27 +615,27 @@
       "label": "Due a turn",
       "about": "Built only from numbers that have gone longest without being drawn. None of them are hot numbers.",
       "main": [
+       1,
        8,
-       9,
        13,
        25,
-       32
+       37
       ],
       "extra": [
-       2
+       6
       ],
-      "strength": 94,
+      "strength": 76,
       "tags": [
        "Sum in the middle band",
-       "3 odd, 2 even",
        "High/low balanced",
-       "Spread across the range"
+       "Spread across the range",
+       "Fewer birthday numbers, less jackpot sharing"
       ],
       "top": false
      }
     ],
-    "basedOn": "2026-12-29",
-    "createdAt": "2026-12-29T20:45:29.638Z"
+    "basedOn": "2026-12-30",
+    "createdAt": "2026-12-31T01:46:17.363Z"
    },
    "lastPicksResult": [
     {
@@ -565,14 +645,8 @@
     },
     {
      "key": "hot",
-     "total": 5,
-     "wins": [
-      {
-       "round": 0,
-       "tier": "1 + Thunderball",
-       "amount": 5
-      }
-     ]
+     "total": 0,
+     "wins": []
     },
     {
      "key": "due",
@@ -588,12 +662,12 @@
     "verdict": "normal",
     "jackpot": 500000,
     "baseJackpot": 500000,
-    "linesEstimate": 1330542,
+    "linesEstimate": 1005837,
     "linesMeasured": true,
     "fixedPrizes": true
    },
-   "historyCount": 4034,
-   "eraDraws": 3070
+   "historyCount": 4035,
+   "eraDraws": 3071
   },
   "setforlife": {
    "next": {
