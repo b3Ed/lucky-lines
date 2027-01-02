@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T20:46:55.277Z",
+ "generatedAt": "2027-01-02T02:02:25.039Z",
  "games": {
   "lotto": {
    "next": {
@@ -251,7 +251,108 @@
       ]
      }
     ],
-    "rolled": false
+    "rolled": false,
+    "jp": 24182050,
+    "no": 2012,
+    "breakdown": {
+     "confirmed": true,
+     "tiers": [
+      {
+       "level": 1,
+       "winners": 0,
+       "ukWinners": 0,
+       "prize": null,
+       "text": null
+      },
+      {
+       "level": 2,
+       "winners": 2,
+       "ukWinners": 0,
+       "prize": null,
+       "text": null
+      },
+      {
+       "level": 3,
+       "winners": 2,
+       "ukWinners": 1,
+       "prize": 52062.1,
+       "text": null
+      },
+      {
+       "level": 4,
+       "winners": 28,
+       "ukWinners": 9,
+       "prize": 1158.2,
+       "text": null
+      },
+      {
+       "level": 5,
+       "winners": 512,
+       "ukWinners": 179,
+       "prize": 116.6,
+       "text": null
+      },
+      {
+       "level": 6,
+       "winners": 1184,
+       "ukWinners": 404,
+       "prize": 53.3,
+       "text": null
+      },
+      {
+       "level": 7,
+       "winners": 1264,
+       "ukWinners": 443,
+       "prize": 35.1,
+       "text": null
+      },
+      {
+       "level": 8,
+       "winners": 18068,
+       "ukWinners": 5866,
+       "prize": 12.2,
+       "text": null
+      },
+      {
+       "level": 9,
+       "winners": 24749,
+       "ukWinners": 8004,
+       "prize": 10,
+       "text": null
+      },
+      {
+       "level": 10,
+       "winners": 60549,
+       "ukWinners": 20225,
+       "prize": 7.6,
+       "text": null
+      },
+      {
+       "level": 11,
+       "winners": 101435,
+       "ukWinners": 32470,
+       "prize": 5.5,
+       "text": null
+      },
+      {
+       "level": 12,
+       "winners": 376793,
+       "ukWinners": 121743,
+       "prize": 4.6,
+       "text": null
+      },
+      {
+       "level": 13,
+       "winners": 903097,
+       "ukWinners": 297298,
+       "prize": 3.1,
+       "text": null
+      }
+     ],
+     "raffles": [
+      "MPQD91336"
+     ]
+    }
    },
    "picks": {
     "drawDate": "2027-01-05",
@@ -350,14 +451,14 @@
     }
    ],
    "value": {
-    "perLine": 0.7161633533427726,
-    "perPound": 0.28646534133710905,
-    "basePerPound": 0.2689001496607344,
-    "ratio": 1.0653223573826056,
+    "perLine": 0.6967180527850054,
+    "perPound": 0.2786872211140022,
+    "basePerPound": 0.26099282344138425,
+    "ratio": 1.0677964912571316,
     "verdict": "normal",
     "jackpot": 31000000,
-    "baseJackpot": 24467492,
-    "linesEstimate": 17480197,
+    "baseJackpot": 24366380,
+    "linesEstimate": 19777218,
     "linesMeasured": true,
     "fixedPrizes": false
    },
